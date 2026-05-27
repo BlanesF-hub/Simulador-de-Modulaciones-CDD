@@ -76,6 +76,7 @@ const amCtx = document.getElementById('wave-canvas').getContext('2d');
 // Elementos UI
 const sldCamp = document.getElementById('sld-c-amp'), valCamp = document.getElementById('val-c-amp');
 const sldCfreq = document.getElementById('sld-c-freq'), valCfreq = document.getElementById('val-c-freq');
+const sldCphase = document.getElementById('sld-c-phase'), valCphase = document.getElementById('val-c-phase');
 const sldMamp = document.getElementById('sld-m-amp'), valMamp = document.getElementById('val-m-amp');
 const sldMfreq = document.getElementById('sld-m-freq'), valMfreq = document.getElementById('val-m-freq');
 
@@ -95,12 +96,15 @@ function drawAnalogModulator() {
   // Valores
   const Ac = parseFloat(sldCamp.value);
   const fc = parseFloat(sldCfreq.value);
+  const phaseDeg = parseFloat(sldCphase.value);
+  const phaseRad = phaseDeg * Math.PI / 180;
   const Am = parseFloat(sldMamp.value);
   const fm = parseFloat(sldMfreq.value);
 
   // Updates UI
   valCamp.innerText = Ac.toFixed(2); sldCamp.style.setProperty('--pct', (Ac-0.1)/(2-0.1)*100+'%');
   valCfreq.innerText = fc.toFixed(1) + ' Hz'; sldCfreq.style.setProperty('--pct', (fc-0.5)/(8-0.5)*100+'%');
+  valCphase.innerText = phaseDeg.toFixed(0) + '°'; sldCphase.style.setProperty('--pct', (phaseDeg+180)/(360)*100+'%');
   valMamp.innerText = Am.toFixed(2); sldMamp.style.setProperty('--pct', (Am)/(1.5)*100+'%');
   valMfreq.innerText = fm.toFixed(1) + ' Hz'; sldMfreq.style.setProperty('--pct', (fm-0.1)/(3-0.1)*100+'%');
 
@@ -118,7 +122,7 @@ function drawAnalogModulator() {
   amCtx.lineWidth = 1;
   for(let x=0; x<w; x++) {
     const t = (x/w)*5 + time*0.5;
-    const y = midY - (Ac * Math.cos(TAU * fc * t)) * (h/4);
+    const y = midY - (Ac * Math.cos(TAU * fc * t + phaseRad)) * (h/4);
     if(x===0) amCtx.moveTo(x,y); else amCtx.lineTo(x,y);
   }
   amCtx.stroke();
@@ -143,14 +147,14 @@ function drawAnalogModulator() {
     let s = 0;
     
     if(amType === 'AM') {
-      s = (Ac + msg) * Math.cos(TAU * fc * t);
+      s = (Ac + msg) * Math.cos(TAU * fc * t + phaseRad);
     } else if (amType === 'FM') {
       // Int(msg) = (Am / (TAU*fm)) * sin(...) -> simplificado visualmente
       const kf = 3.0; 
-      s = Ac * Math.cos(TAU * fc * t + kf * (Am/fm) * Math.sin(TAU * fm * t));
+      s = Ac * Math.cos(TAU * fc * t + phaseRad + kf * (Am/fm) * Math.sin(TAU * fm * t));
     } else if (amType === 'PM') {
       const kp = 2.5;
-      s = Ac * Math.cos(TAU * fc * t + kp * msg);
+      s = Ac * Math.cos(TAU * fc * t + phaseRad + kp * msg);
     }
     
     const y = midY - s * (h/4);
