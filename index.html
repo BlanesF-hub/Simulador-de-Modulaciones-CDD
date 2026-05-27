@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espacio de Fase & Modulación · UTN FRM</title>
+  <meta name="description"
+    content="Simulador interactivo de modulación analógica y digital, diagramas de constelación y análisis de canal para la cátedra de Comunicación de Datos." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Orbs de fondo -->
+  <div id="orb-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ── NAVBAR ──────────────────────────────────────────────── -->
+  <nav id="navbar" role="navigation">
+    <span class="logo">Grupo7·UTN·FRM</span>
+    <div class="nav-links">
+      <a class="nav-link active" href="#hero">Inicio</a>
+      <a class="nav-link" href="#fundamentos">Fundamentos</a>
+      <a class="nav-link" href="#modulador">Analógico</a>
+      <a class="nav-link" href="#modulador-digital">Digital</a>
+      <a class="nav-link" href="#constelacion">Constelación</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ══════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+    <section id="hero">
+      <div class="eyebrow" id="eyebrow-hero">
+        <span class="eyebrow-dot"></span>
+        Comunicación de Datos
+      </div>
+
+      <h1 class="hero-title" id="title-hero">
+        El <span class="grad">Espacio de Fase</span><br />
+        en la Modulación Digital
+      </h1>
+
+      <p class="hero-sub" id="sub-hero">
+        Un entorno interactivo para visualizar transformaciones analógicas, modulación digital en tiempo real y
+        la física de las constelaciones de fase en canales ruidosos.
+      </p>
+
+      <div class="hero-cta-row" id="cta-hero">
+        <a class="btn btn-primary" href="#modulador-digital">
+          Simulador Digital
+          <span class="btn-icon">↓</span>
+        </a>
+        <a class="btn btn-ghost" href="#constelacion">
+          Ver Constelaciones
+        </a>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+     FUNDAMENTOS
+══════════════════════════════════════════════════════════ -->
+    <section id="fundamentos">
+      <div class="reveal">
+        <div class="sec-label">Base teórica</div>
+        <h2 class="sec-title">Fundamentos de<br /><span style="color:var(--v)">Modulación</span></h2>
+        <p class="sec-desc">
+          Una señal portadora de alta frecuencia transporta información cuando uno o más
+          de sus parámetros (amplitud, frecuencia o fase) son modificados por la señal mensaje.
+        </p>
+      </div>
+
+      <div class="bento">
+        <div class="card-shell bento-wide reveal" style="transition-delay:0.05s">
+          <div class="card-core info-card">
+            <div style="display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap">
+              <div style="flex:1;min-width:250px">
+                <div class="ic-label" style="color:var(--v);margin-bottom:.5rem">Modulación Analógica</div>
+                <h3>AM · FM · PM</h3>
+                <p>Los parámetros varían de forma <b>continua</b>. Base histórica de radiodifusión.</p>
+                <canvas id="mini-carrier" class="wave-mini-canvas" width="400" height="60"
+                  style="margin-top:.8rem"></canvas>
+              </div>
+              <div style="width:1px;background:var(--bdr);align-self:stretch;display:none"></div>
+              <div style="flex:1;min-width:250px">
+                <div class="ic-label" style="color:var(--c);margin-bottom:.5rem">Modulación Digital</div>
+                <h3>ASK · FSK · PSK · QAM</h3>
+                <p>Los parámetros varían en <b>estados discretos</b>. Pilar de redes modernas (4G/5G).</p>
+                <canvas id="mini-digital" class="wave-mini-canvas" width="400" height="60"
+                  style="margin-top:.8rem"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-shell reveal" style="transition-delay:0.1s">
+          <div class="card-core info-card">
+            <div class="ic-icon">🎵</div>
+            <div class="ic-label" style="color:var(--g)">Señal Mensaje</div>
+            <h3>m(t)</h3>
+            <p>Banda base que modifica a la portadora. <br>Analógica continua o digital (bits).</p>
+          </div>
+        </div>
+
+        <div class="card-shell reveal" style="transition-delay:0.15s">
+          <div class="card-core info-card">
+            <div class="ic-icon">🧭</div>
+            <div class="ic-label" style="color:var(--c)">Cuadratura</div>
+            <h3>Espacio I/Q</h3>
+            <p>Toda señal modulada se descompone en ortogonales:</p>
+            <div style="margin-top:.5rem">
+              <div class="formula">I(t) = A·cos(φ)</div><br />
+              <div class="formula" style="margin-top:.3rem">Q(t) = A·sin(φ)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-shell bento-wide reveal" style="transition-delay:0.2s">
+          <div class="card-core info-card">
+            <div class="ic-icon">📡</div>
+            <div class="ic-label" style="color:var(--o)">Portadora c(t) = A꜀·cos(ω꜀t + φ)</div>
+            <h3>Palancas del Modulador</h3>
+            <p>Onda senoidal de alta frecuencia base. Al manipular <b>A꜀</b> (Amplitud), <b>ω꜀</b> (Frecuencia) y
+              <b>φ</b> (Fase) inyectamos información sin alterar el medio físico subyacente.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+     MODULADOR ANALÓGICO
+══════════════════════════════════════════════════════════ -->
+    <section id="modulador">
+      <div class="reveal">
+        <div class="sec-label">Onda Continua</div>
+        <h2 class="sec-title">Modulador<br /><span style="color:var(--v)">Analógico</span></h2>
+        <p class="sec-desc">
+          Modifica los parámetros de la portadora en tiempo real y observa cómo m(t) altera la envolvente, la densidad
+          espectral o la fase instantánea.
+        </p>
+      </div>
+
+      <div class="mod-grid reveal" style="transition-delay:0.1s">
+        <!-- Panel Izquierdo: Controles -->
+        <div class="card-shell mod-controls-card">
+          <div class="card-core">
+            <div>
+              <div class="ctrl-label" style="margin-bottom:.7rem">Esquema</div>
+              <div class="mod-type-row">
+                <button class="mod-type-btn active" data-mod="AM" id="btn-am">AM<br /><span
+                    style="font-size:.65rem;opacity:.7">Amplitud</span></button>
+                <button class="mod-type-btn" data-mod="FM" id="btn-fm">FM<br /><span
+                    style="font-size:.65rem;opacity:.7">Frecuencia</span></button>
+                <button class="mod-type-btn" data-mod="PM" id="btn-pm">PM<br /><span
+                    style="font-size:.65rem;opacity:.7">Fase</span></button>
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <!-- Portadora -->
+            <div class="ctrl-group" style="gap:1rem">
+              <div class="ctrl-label" style="color:var(--v)">⟡ Portadora c(t)</div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span class="ctrl-label" style="font-size:.68rem">Amplitud A꜀</span>
+                  <span class="ctrl-val cv-v" id="val-c-amp">1.00</span>
+                </div>
+                <input type="range" class="sv" id="sld-c-amp" min="0.1" max="2" step="0.05" value="1" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span class="ctrl-label" style="font-size:.68rem">Frecuencia f꜀</span>
+                  <span class="ctrl-val cv-c" id="val-c-freq">2.0 Hz</span>
+                </div>
+                <input type="range" class="sc" id="sld-c-freq" min="0.5" max="8" step="0.1" value="2" />
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <!-- Mensaje -->
+            <div class="ctrl-group" style="gap:1rem">
+              <div class="ctrl-label" style="color:var(--g)">⟡ Mensaje m(t)</div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span class="ctrl-label" style="font-size:.68rem">Amplitud Aₘ</span>
+                  <span class="ctrl-val cv-g" id="val-m-amp">0.50</span>
+                </div>
+                <input type="range" class="sg" id="sld-m-amp" min="0" max="1.5" step="0.05" value="0.5" />
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span class="ctrl-label" style="font-size:.68rem">Frecuencia fₘ</span>
+                  <span class="ctrl-val cv-c" id="val-m-freq">0.5 Hz</span>
+                </div>
+                <input type="range" class="sc" id="sld-m-freq" min="0.1" max="3" step="0.1" value="0.5" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Derecho: Gráficos -->
+        <div class="wave-right">
+          <div class="wave-canvas-shell">
+            <div class="wave-canvas-core">
+              <canvas id="wave-canvas" height="300"></canvas>
+              <div class="wave-legend">
+                <div class="leg">
+                  <div class="leg-dot" style="background:var(--v)"></div>Portadora c(t)
+                </div>
+                <div class="leg">
+                  <div class="leg-dot" style="background:var(--g)"></div>Mensaje m(t)
+                </div>
+                <div class="leg">
+                  <div class="leg-dot" style="background:var(--c);box-shadow:0 0 8px var(--c)"></div>Modulada s(t)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wave-metrics">
+            <div class="wm">
+              <span class="wm-val" style="color:var(--c)" id="am-metric-freq">2.0 Hz</span>
+              <span class="wm-lbl">f꜀</span>
+            </div>
+            <div class="wm">
+              <span class="wm-val" style="color:var(--v)" id="am-metric-mi">0.50</span>
+              <span class="wm-lbl">Índice Mod.</span>
+            </div>
+            <div class="wm">
+              <span class="wm-val" style="color:var(--g)" id="am-metric-bw">1.0 Hz</span>
+              <span class="wm-lbl">Ancho Banda</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+     MODULADOR DIGITAL
+══════════════════════════════════════════════════════════ -->
+    <section id="modulador-digital">
+      <div class="reveal">
+        <div class="sec-label">Discreto & Binario</div>
+        <h2 class="sec-title">Modulador<br /><span style="color:var(--c)">Digital</span></h2>
+        <p class="sec-desc">
+          El mensaje es una secuencia de bits (1s y 0s). Analiza cómo los esquemas binarios conmutan (Keying) los
+          parámetros de la onda para transmitir datos digitales, y observa el diagrama fasorial asociado.
+        </p>
+      </div>
+
+      <div class="dig-grid reveal" style="transition-delay:0.1s">
+
+        <!-- Controles -->
+        <div class="card-shell dig-controls-card">
+          <div class="card-core">
+
+            <div>
+              <div class="ctrl-label" style="margin-bottom:.7rem">Esquema Digital</div>
+              <div class="dig-type-row">
+                <button class="dig-type-btn" data-dig="ASK" id="btn-ask">ASK</button>
+                <button class="dig-type-btn" data-dig="FSK" id="btn-fsk">FSK</button>
+                <button class="dig-type-btn active" data-dig="BPSK" id="btn-bpsk">BPSK</button>
+                <button class="dig-type-btn" data-dig="QPSK" id="btn-qpsk">QPSK</button>
+                <button class="dig-type-btn" data-dig="QAM" id="btn-qam">N-QAM</button>
+              </div>
+
+              <div id="qam-options" style="display:none; margin-top:-0.5rem; justify-content:center; gap:0.5rem">
+                <button class="scheme-pill" data-n="4">4-QAM</button>
+                <button class="scheme-pill active" data-n="16">16-QAM</button>
+                <button class="scheme-pill" data-n="64">64-QAM</button>
+              </div>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="bit-editor-row">
+              <div class="ctrl-header">
+                <span class="bit-editor-label" style="color:var(--g)">Secuencia de Datos (Bitstream)</span>
+                <button id="btn-rand-bits" class="btn btn-ghost"
+                  style="padding:.2rem .6rem;font-size:.65rem">Aleatorio</button>
+              </div>
+              <div id="bit-editor">
+                <!-- Renderizado vía JS -->
+              </div>
+              <span class="bit-hint">Haz clic en los bits para invertir su valor (0 ↔ 1)</span>
+            </div>
+
+            <hr class="divider" />
+
+            <div class="ctrl-group">
+              <div class="ctrl-header">
+                <span class="ctrl-label" style="font-size:.68rem">Velocidad de Simulación</span>
+                <span class="ctrl-val cv-c" id="val-dig-speed">0.20x</span>
+              </div>
+              <input type="range" class="sc" id="sld-dig-speed" min="0.05" max="1.0" step="0.05" value="0.2" />
+            </div>
+
+            <hr class="divider" />
+
+            <!-- Fasor Card -->
+            <div class="card-shell phasor-card" style="margin-top:auto">
+              <div class="card-core">
+                <div class="ctrl-label" style="text-align:center;color:var(--v)">Constelación Digital</div>
+                <canvas id="phasor-canvas" height="200" width="200" style="margin:0 auto"></canvas>
+                <p class="phasor-legend">Sigue el símbolo actual en el plano I/Q en tiempo real.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Onda Digital -->
+        <div class="wave-right">
+          <div class="dig-canvas-shell">
+            <div class="dig-canvas-core">
+              <canvas id="dig-canvas" height="340"></canvas>
+              <div class="dig-legend">
+                <div class="leg">
+                  <div class="leg-dot" style="background:var(--g)"></div>Secuencia Bits (NRZ)
+                </div>
+                <div class="leg">
+                  <div class="leg-dot" style="background:var(--c);box-shadow:0 0 8px var(--c)"></div>Modulada s(t)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wave-metrics" style="grid-template-columns:repeat(4,1fr)">
+            <div class="wm">
+              <span class="wm-val" style="color:var(--c)" id="dm-metric-type">BPSK</span>
+              <span class="wm-lbl">Modulación</span>
+            </div>
+            <div class="wm">
+              <span class="wm-val" style="color:var(--v)" id="dm-metric-bps">1</span>
+              <span class="wm-lbl">bits/símbolo</span>
+            </div>
+            <div class="wm">
+              <span class="wm-val" style="color:var(--g)" id="dm-metric-baud">1.0</span>
+              <span class="wm-lbl">Baudios (Hz)</span>
+            </div>
+            <div class="wm">
+              <span class="wm-val" style="color:var(--o)" id="dm-metric-phase">180°</span>
+              <span class="wm-lbl">Salto Fase</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+     CONSTELACIÓN Y CANAL (QAM)
+══════════════════════════════════════════════════════════ -->
+    <section id="constelacion">
+      <div class="reveal">
+        <div class="sec-label">Espacio I/Q Y Canal Real</div>
+        <h2 class="sec-title">Diagrama de<br /><span style="color:var(--o)">Constelación</span></h2>
+        <p class="sec-desc">
+          Analiza la eficiencia de los esquemas M-QAM. Observa las regiones de decisión en el espacio de fase y el
+          impacto crítico del ruido AWGN, jitter de reloj y desbalances del hardware RF.
+        </p>
+      </div>
+
+      <div class="sim-grid reveal" style="transition-delay:0.1s">
+        <!-- Izquierda: Canvas -->
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div class="card-shell">
+            <div class="card-core" style="padding:.9rem 1.2rem">
+              <div class="ctrl-label" style="margin-bottom:.6rem">M-Ario (Símbolos)</div>
+              <div class="scheme-pills">
+                <button class="scheme-pill" data-scheme="BPSK">BPSK</button>
+                <button class="scheme-pill" data-scheme="QPSK">QPSK</button>
+                <button class="scheme-pill" data-scheme="8PSK">8-PSK</button>
+                <button class="scheme-pill active" data-scheme="QAM16">16-QAM</button>
+                <button class="scheme-pill" data-scheme="QAM32">32-QAM</button>
+                <button class="scheme-pill" data-scheme="QAM64">64-QAM</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="const-canvas-shell" style="position:relative">
+            <div class="const-canvas-core" style="position:relative">
+              <canvas id="const-canvas" height="480" style="cursor:grab"></canvas>
+              <div
+                style="position:absolute; bottom:1.5rem; left:1.5rem; font-size:0.68rem; color:var(--muted); background:rgba(0,0,0,0.6); padding:0.4rem 0.8rem; border-radius:0.5rem; pointer-events:none; border: 1px solid var(--bdr); backdrop-filter: blur(4px);">
+                ⛶ Rueda para Zoom · Arrastrar para Mover · Doble clic para Centrar
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha: Controles y Métricas -->
+        <div style="display:flex;flex-direction:column;gap:1.25rem">
+
+          <!-- Efectos de Canal -->
+          <div class="card-shell">
+            <div class="card-core" style="display:flex;flex-direction:column;gap:1.35rem">
+              <div class="ctrl-label" style="color:var(--r)">Efectos del Canal Físico</div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span class="ctrl-label" style="font-size:.68rem">SNR (Ruido Blanco Gaussiano)</span>
+                  <span class="ctrl-val cv-o" id="val-snr">25 dB</span>
+                </div>
+                <input type="range" class="so" id="sld-snr" min="0" max="40" step="1" value="25" />
+                <span style="font-size:.65rem;color:var(--muted)">Dispersa los símbolos (AWGN)</span>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span class="ctrl-label" style="font-size:.68rem">Jitter de Fase</span>
+                  <span class="ctrl-val cv-v" id="val-jitter">0°</span>
+                </div>
+                <input type="range" class="sv" id="sld-jitter" min="0" max="45" step="1" value="0" />
+                <span style="font-size:.65rem;color:var(--muted)">Error en el oscilador local (PLL)</span>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="ctrl-header">
+                  <span class="ctrl-label" style="font-size:.68rem">Desbalance de Ganancia I/Q</span>
+                  <span class="ctrl-val cv-c" id="val-imbalance">0%</span>
+                </div>
+                <input type="range" class="sc" id="sld-imbalance" min="-30" max="30" step="1" value="0" />
+                <span style="font-size:.65rem;color:var(--muted)">Estira el plano asimétricamente</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Métricas -->
+          <div class="card-shell" style="flex:1">
+            <div class="card-core">
+              <div class="ctrl-label" style="margin-bottom:1rem">Rendimiento Teórico</div>
+              <div class="metrics-panel">
+
+                <div class="mc">
+                  <span class="mc-lbl">M (Estados)</span>
+                  <div><span class="mc-val" id="metric-M" style="color:var(--v)">16</span></div>
+                </div>
+
+                <div class="mc">
+                  <span class="mc-lbl">Eficiencia</span>
+                  <div><span class="mc-val" id="metric-bpsHz">4</span><span class="mc-unit">bits/símb</span></div>
+                </div>
+
+                <div class="mc">
+                  <span class="mc-lbl">Distancia d<sub>min</sub></span>
+                  <div><span class="mc-val" id="metric-dmin" style="color:var(--g)">0.63</span></div>
+                </div>
+
+                <div class="mc" style="flex-direction:column;align-items:stretch;gap:.6rem;padding-bottom:1.2rem">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span class="mc-lbl">Área de Decisión (Margen)</span>
+                    <span class="mc-val" id="metric-area">0.40</span>
+                  </div>
+                  <div class="area-bar-outer">
+                    <div class="area-bar-inner" id="area-bar" style="width:40%"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+     APLICACIONES 5G
+══════════════════════════════════════════════════════════ -->
+    <section id="aplicaciones">
+      <div class="reveal">
+        <div class="sec-label">Ingeniería Aplicada</div>
+        <h2 class="sec-title">5G NR & <span style="color:var(--v)">Wi-Fi 6</span></h2>
+        <p class="sec-desc">
+          El estado del arte en telecomunicaciones: Modulación Adaptativa y Codificación (AMC). El sistema lee el SNR
+          del canal y negocia en tiempo real el esquema M-QAM óptimo.
+        </p>
+      </div>
+
+      <div class="app-bento reveal" style="transition-delay:0.1s">
+        <div class="card-shell span-2">
+          <div class="card-core app-card">
+            <span class="ic">📶</span>
+            <h4>Modulación Adaptativa (AMC)</h4>
+            <p>En 5G y Wi-Fi, la base station mide el CQI (Channel Quality Indicator). Si estás cerca de la antena (SNR
+              alto), asigna 256-QAM (8 bits/símbolo). Si te alejas, baja automáticamente a QPSK (2 bits/símb) para
+              evitar errores. Maximiza el throughput sin romper el enlace.</p>
+            <div class="qam-row">
+              <div class="qam-bar active" style="height:20px"><span class="qbl">QPSK</span></div>
+              <div class="qam-bar active" style="height:35px"><span class="qbl">16QAM</span></div>
+              <div class="qam-bar active" style="height:55px"><span class="qbl">64QAM</span></div>
+              <div class="qam-bar active" style="height:80px;opacity:1"><span class="qbl">256QAM</span></div>
+              <div class="qam-bar" style="height:110px"><span class="qbl">1024</span></div>
+            </div>
+            <div style="margin-top:.8rem">
+              <span class="badge bv">5G NR</span>
+              <span class="badge bc">LTE-A</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-shell">
+          <div class="card-core app-card">
+            <span class="ic">🧮</span>
+            <h4>Límite de Shannon</h4>
+            <p>C = B · log₂(1 + SNR)<br /><br />Ningún esquema QAM puede superar la capacidad máxima teórica del canal
+              dictada por Claude Shannon en 1948.</p>
+            <span class="badge bg">Teoría Info</span>
+          </div>
+        </div>
+
+        <div class="card-shell">
+          <div class="card-core app-card">
+            <span class="ic">🛰️</span>
+            <h4>Deep Space & Satélite</h4>
+            <p>Starlink y sondas espaciales usan BPSK y QPSK. Al tener distancias enormes (SNR muy bajo), requieren
+              esquemas extremadamente robustos, sacrificando velocidad.</p>
+            <span class="badge bc">DVB-S2</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p style="margin-bottom:.5rem;color:var(--txt);font-weight:600">Comunicación de Datos · UTN FRM</p>
+    <p style="margin-bottom: 1rem;">Simulador de Modulación Digital y Constelaciones. Basado en <a
+        href="https://es.wikipedia.org/wiki/Modulaci%C3%B3n_de_amplitud_en_cuadratura" target="_blank">Teoría M-QAM</a>.
+    </p>
+    <div style="max-width: 1000px; margin: 3rem auto 0; padding-top: 2.5rem; border-top: 1px solid var(--bdr);">
+      <div class="sec-label" style="justify-content: center; margin-bottom: 1.8rem; letter-spacing: .15em;">Equipo de
+        Desarrollo</div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem;">
+
+        <!-- Member 1 -->
+        <div class="card-shell" style="border-radius: 1rem;">
+          <div class="card-core"
+            style="border-radius: calc(1rem - 2px); padding: 1.5rem 1rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; transition: transform 0.3s ease;"
+            onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div
+              style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(139,92,246,0.05)); border: 1px solid rgba(139,92,246,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 0.2rem;">
+              👨‍💻</div>
+            <h4 style="color: var(--txt); font-weight: 600; font-size: 1.05rem; margin: 0; letter-spacing: -0.01em;">
+              Facundo Blanes</h4>
+            <span class="badge bv" style="margin: 0; font-size: 0.65rem;">Legajo: 51916</span>
+            <a href="mailto:facundo.blanes@alumnos.frm.utn.edu.ar"
+              style="font-family: var(--fm); font-size: 0.7rem; margin-top: 0.8rem; display: flex; align-items: center; gap: 0.4rem; color: var(--v); text-decoration: none; opacity: 0.85; transition: opacity 0.3s;"
+              onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="flex-shrink:0">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                </path>
+              </svg>
+              <span
+                style="word-break: break-word; text-align: left; line-height: 1.4;">facundo.blanes<br>@alumnos.frm.utn.edu.ar</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Member 2 -->
+        <div class="card-shell" style="border-radius: 1rem;">
+          <div class="card-core"
+            style="border-radius: calc(1rem - 2px); padding: 1.5rem 1rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; transition: transform 0.3s ease;"
+            onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div
+              style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(6,182,212,0.05)); border: 1px solid rgba(6,182,212,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 0.2rem;">
+              👨‍💻</div>
+            <h4 style="color: var(--txt); font-weight: 600; font-size: 1.05rem; margin: 0; letter-spacing: -0.01em;">
+              Benjamin Grillo</h4>
+            <span class="badge bc" style="margin: 0; font-size: 0.65rem;">Legajo: 52519</span>
+            <a href="mailto:benjamin.grillo@alumnos.frm.utn.edu.ar"
+              style="font-family: var(--fm); font-size: 0.7rem; margin-top: 0.8rem; display: flex; align-items: center; gap: 0.4rem; color: var(--c); text-decoration: none; opacity: 0.85; transition: opacity 0.3s;"
+              onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="flex-shrink:0">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                </path>
+              </svg>
+              <span
+                style="word-break: break-word; text-align: left; line-height: 1.4;">benjamin.grillo<br>@alumnos.frm.utn.edu.ar</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Member 3 -->
+        <div class="card-shell" style="border-radius: 1rem;">
+          <div class="card-core"
+            style="border-radius: calc(1rem - 2px); padding: 1.5rem 1rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; transition: transform 0.3s ease;"
+            onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div
+              style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05)); border: 1px solid rgba(16,185,129,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 0.2rem;">
+              👨‍💻</div>
+            <h4 style="color: var(--txt); font-weight: 600; font-size: 1.05rem; margin: 0; letter-spacing: -0.01em;">
+              Renzo Gutierrez</h4>
+            <span class="badge bg" style="margin: 0; font-size: 0.65rem;">Legajo: 52004</span>
+            <a href="mailto:renzo.gutierrez@alumnos.frm.utn.edu.ar"
+              style="font-family: var(--fm); font-size: 0.7rem; margin-top: 0.8rem; display: flex; align-items: center; gap: 0.4rem; color: var(--g); text-decoration: none; opacity: 0.85; transition: opacity 0.3s;"
+              onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="flex-shrink:0">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                </path>
+              </svg>
+              <span
+                style="word-break: break-word; text-align: left; line-height: 1.4;">renzo.gutierrez<br>@alumnos.frm.utn.edu.ar</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Member 4 -->
+        <div class="card-shell" style="border-radius: 1rem;">
+          <div class="card-core"
+            style="border-radius: calc(1rem - 2px); padding: 1.5rem 1rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; transition: transform 0.3s ease;"
+            onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+            <div
+              style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, rgba(6,182,212,0.15), rgba(6,182,212,0.05)); border: 1px solid rgba(6,182,212,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 0.2rem;">
+              👨‍💻</div>
+            <h4 style="color: var(--txt); font-weight: 600; font-size: 1.05rem; margin: 0; letter-spacing: -0.01em;">
+              Lucas Moreira</h4>
+            <span class="badge bc" style="margin: 0; font-size: 0.65rem;">Legajo: 52519</span>
+            <a href="mailto:lucas.moreira@alumnos.frm.utn.edu.ar"
+              style="font-family: var(--fm); font-size: 0.7rem; margin-top: 0.8rem; display: flex; align-items: center; gap: 0.4rem; color: var(--c); text-decoration: none; opacity: 0.85; transition: opacity 0.3s;"
+              onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="flex-shrink:0">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                </path>
+              </svg>
+              <span
+                style="word-break: break-word; text-align: left; line-height: 1.4;">lucas.moreira<br>@alumnos.frm.utn.edu.ar</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
