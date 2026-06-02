@@ -88,6 +88,17 @@ document.querySelectorAll('.mod-type-btn').forEach(btn => {
   });
 });
 
+// Envolvente toggle
+let showEnvelope = false;
+const btnEnvelope = document.getElementById('btn-toggle-envelope');
+const legEnvIndicator = document.getElementById('leg-env-indicator');
+
+btnEnvelope.addEventListener('click', () => {
+  showEnvelope = !showEnvelope;
+  btnEnvelope.classList.toggle('active', showEnvelope);
+  legEnvIndicator.style.display = showEnvelope ? 'flex' : 'none';
+});
+
 function drawAnalogModulator() {
   const w = amCtx.canvas.width = amCtx.canvas.clientWidth;
   const h = amCtx.canvas.height = amCtx.canvas.clientHeight;
@@ -168,6 +179,53 @@ function drawAnalogModulator() {
   grad.addColorStop(1, '#0ea5e9');
   amCtx.strokeStyle = grad;
   amCtx.stroke();
+
+  // ── Envolvente ──
+  if (showEnvelope) {
+    amCtx.setLineDash([6, 4]);
+    amCtx.lineWidth = 2;
+    amCtx.strokeStyle = 'rgba(249,115,22,0.85)';
+
+    // Envolvente superior +e(t)
+    amCtx.beginPath();
+    for (let x = 0; x < w; x++) {
+      const t = (x / w) * 5 + time * 0.5;
+      let env = 0;
+
+      if (amType === 'AM') {
+        // AM: la envolvente es |Ac + m(t)| = |Ac + Am·cos(2πfm·t)|
+        // En AM convencional, la envolvente positiva es (Ac + Am·cos(2πfm·t))
+        env = Ac + Am * Math.cos(TAU * fm * t);
+      } else {
+        // FM y PM: modulación angular → envolvente constante = Ac
+        // Propiedad fundamental: la amplitud no varía en modulación de ángulo
+        env = Ac;
+      }
+
+      const y = midY - env * (h / 4);
+      if (x === 0) amCtx.moveTo(x, y); else amCtx.lineTo(x, y);
+    }
+    amCtx.stroke();
+
+    // Envolvente inferior -e(t)
+    amCtx.beginPath();
+    for (let x = 0; x < w; x++) {
+      const t = (x / w) * 5 + time * 0.5;
+      let env = 0;
+
+      if (amType === 'AM') {
+        env = Ac + Am * Math.cos(TAU * fm * t);
+      } else {
+        env = Ac;
+      }
+
+      const y = midY + env * (h / 4);
+      if (x === 0) amCtx.moveTo(x, y); else amCtx.lineTo(x, y);
+    }
+    amCtx.stroke();
+
+    amCtx.setLineDash([]);
+  }
 }
 
 /** 5. Modulador Digital & Fasor **/

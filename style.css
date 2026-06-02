@@ -144,6 +144,14 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.25)}
 .wm-val{font-family:var(--fm);font-size:1.05rem;font-weight:600;display:block;margin-bottom:.2rem}
 .wm-lbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 
+
+/* Envelope toggle button */
+.btn-envelope{display:inline-flex;align-items:center;gap:.38rem;border:1px solid var(--bdr);background:var(--surf);border-radius:9999px;padding:.28rem .72rem;font-family:var(--fm);font-size:.68rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .35s var(--ease);margin-left:auto;user-select:none}
+.btn-envelope:hover{border-color:rgba(249,115,22,0.35);color:var(--txt);background:var(--surf-h)}
+.btn-envelope.active{background:rgba(249,115,22,0.12);border-color:rgba(249,115,22,0.45);color:var(--o);box-shadow:0 0 16px rgba(249,115,22,0.12)}
+.btn-envelope svg{transition:transform .35s var(--ease)}
+.btn-envelope.active svg{transform:scale(1.12)}
+
 /* Phasor card */
 .phasor-card .card-core{padding:1rem;display:flex;flex-direction:column;gap:.6rem}
 #phasor-canvas{width:100%;display:block;border-radius:.6rem}
